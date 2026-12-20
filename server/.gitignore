@@ -1,0 +1,11 @@
+node_modules
+# Keep environment variables out of version control
+.env
+
+# Private local configuration
+.env
+.env.*
+!.env.example
+!.env.local.example
+*.key
+*.pem

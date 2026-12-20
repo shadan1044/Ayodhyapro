@@ -1,0 +1,113 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+
+enum Role {
+  USER
+  SUPERUSER
+}
+
+model User {
+  id                     String     @id @default(uuid())
+  name                   String
+  email                  String     @unique
+  // password               String
+  verified               Boolean    @default(false)
+  verificationToken      String?    @unique
+  verificationCode       String?    // New field added
+  verificationCodeExpiry DateTime?  // Expiry for the verification code
+  role                   Role       @default(USER)
+  questions              Question[]
+  createdAt              DateTime   @default(now())
+  updatedAt              DateTime   @updatedAt
+}
+
+
+
+model Question {
+  id           String   @id @default(uuid())
+  doubt        String
+  answer       String?
+  editedTime    DateTime
+  answeredTime DateTime?
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId       String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+
+model Restaurant {
+  id           String    @id @default(uuid())
+  name         String
+  ratings      Float?    
+  priceForOne  String?   
+  contact      String?   
+  location     String?   
+  foodType     String?   
+  cuisines     String?   
+  openingTime  String?   
+  closingTime  String?   
+  mapLink      String?   
+  images       String[]
+  menuImages   String[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Review {
+  id           String     @id @default(uuid())
+  data         String
+  rating       Float     
+  userId       String     
+  userName     String     
+  entityId     String     
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+
+model NearbyPlace {
+  id               String    @id @default(uuid())
+  name             String
+  distanceFromMandir String? 
+  rating           Float?    
+  openingTime      String?   
+  closingTime      String?   
+  location         String?   
+  daysOpen         String?   
+  mapLink          String?   
+  images           String[]
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+}
+
+
+model Hotel {
+  id                      String    @id @default(uuid())
+  name                    String
+  ratings                 String?    
+  priceForOne             String?   
+  contact                 String?   
+  checkIn                 String?   
+  checkOut                String?   
+  mapLink                 String?   
+  distanceFromTemple      String?   
+  distanceFromCC          String?   
+  distanceFromAirport     String?   
+  images                  String[]
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+}
