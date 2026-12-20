@@ -45,6 +45,15 @@ yarn dev
 
 Open http://localhost:3000.
 
+## Secret management
+
+- Copy the example files to local `.env` / `.env.local` files. Example files intentionally leave secret values empty; never put real credentials in them.
+- Keep database URLs, JWT secrets, SMTP login details and Ghost API keys in server-only environment variables or your hosting provider's secret store. Do not commit real environment files, private keys, credential JSON files or database backups.
+- Generate a unique JWT signing secret locally (for example, `openssl rand -hex 32`), then place it only in the server's local environment or deployment secret store.
+- Variables beginning with `NEXT_PUBLIC_` are exposed to the browser. Use them only for public configuration such as the API base URL and OAuth client ID; never place an OAuth client secret, private API key or password in them.
+- Rotate previously embedded credentials at the provider and revoke the old values. Removing a credential from source alone is not revocation.
+- Keep repository access private until security review, dependency updates and publication rights have been confirmed.
+
 ## REST API
 
 The Express application mounts these route groups under `/api/v1`:

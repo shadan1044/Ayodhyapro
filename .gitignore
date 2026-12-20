@@ -8,3 +8,32 @@
 *.pem
 *.key
 .DS_Store
+
+# Local secrets, access tokens, and service credentials
+**/.envrc
+**/.netrc
+**/.npmrc
+**/.credentials
+**/.secrets/
+**/secrets/
+**/credentials/
+**/credentials.json
+**/service-account*.json
+**/service_account*.json
+**/token.json
+**/tokens.json
+
+# Private keys and certificate bundles
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.ppk
+**/id_rsa
+**/id_ed25519
+**/id_ecdsa
+
+# Local database backups (keep checked-in Prisma SQL migrations)
+*.dump
+*.pgdump
+*.backup
