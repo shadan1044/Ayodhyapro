@@ -2,6 +2,16 @@
 
 AyodhyaPro is a full-stack travel and tourism information platform for Ayodhya. It brings together hotels, restaurants, nearby attractions, search, reviews, user questions, and editorial content.
 
+## Live website screenshots
+
+Original screenshots of the deployed AyodhyaPro mobile website, showing the `ayodhyapro.com` domain in the browser address bar.
+
+| Homepage and travel categories | Event calendar | Nearby attractions |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/mobile-homepage.webp" alt="AyodhyaPro homepage with search, travel services, and editorial content" width="220"> | <img src="docs/screenshots/mobile-event-calendar.webp" alt="AyodhyaPro event calendar displaying December 2024 and an event card" width="220"> | <img src="docs/screenshots/mobile-nearby-attractions.webp" alt="AyodhyaPro nearby attractions showing Saryu Ghat and Ram Ki Paidi" width="220"> |
+
+[View the original mobile screenshots](docs/screenshots/README.md).
+
 ## Live deployment and user traction
 
 AyodhyaPro was previously deployed as a live tourism platform. Historical Microsoft Clarity dashboard captures from February and March 2025 document actual site usage.
