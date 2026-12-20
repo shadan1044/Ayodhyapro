@@ -2,6 +2,26 @@
 
 AyodhyaPro is a full-stack travel and tourism information platform for Ayodhya. It brings together hotels, restaurants, nearby attractions, search, reviews, user questions, and editorial content.
 
+## Live deployment and user traction
+
+AyodhyaPro was previously deployed as a live tourism platform. Historical Microsoft Clarity dashboard captures from February and March 2025 document actual site usage.
+
+| Metric | 45-day window (March 17, 2025) | 3-day window (February 6, 2025) |
+|---|---:|---:|
+| Unique users | **2,687** | **1,224** |
+| Sessions | 3,868 | 1,526 |
+| Average pages per session | 4.36 | 4.59 |
+| Average scroll depth | 82.29% | 81.25% |
+| Average active time | 1.4 min | 1.5 min |
+
+![Microsoft Clarity — 2,687 unique users and 3,868 sessions over a 45-day window](docs/analytics/clarity-2025-03-17-234451.webp)
+
+![Microsoft Clarity — 1,224 unique users and 1,526 sessions over a three-day window](docs/analytics/clarity-2025-02-06-220435.webp)
+
+[View all five original analytics screenshots and the capture log](docs/analytics/README.md).
+
+These are historical measurements, not current traffic or a verified one-day visitor count. The reporting periods differ and should not be added together.
+
 ## Architecture
 
 - `client/`: Next.js App Router, React, TypeScript, Tailwind CSS, Material UI and Axios.
